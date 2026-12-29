@@ -3,7 +3,28 @@ name = "reemote-development"
 version = "0.1.0"
 description = "Add your description here"
 readme = "README.md"
-requires-python = ">=3.13"
+requires-python = ">=3.13.5,<3.14"
 dependencies = [
+    "reemote",
+    "reemote-cli",
+    "reemote-testing",
     "zensical>=0.1.8",
 ]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.1.1",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+# Put the repo root on sys.path so the fixture loaders can import
+# `tests.fixtures...` when run by explicit path.
+pythonpath = ["."]
+# Fixture loaders are driven by explicit path; bare pytest never arms them.
+norecursedirs = [".venv", "site", "dist", "tests/fixtures"]
+
+[tool.uv.sources]
+reemote = { path = "../reemote", editable = true }
+reemote-cli = { path = "../reemote-cli", editable = true }
+reemote-testing = { path = "../reemote-testing", editable = true }

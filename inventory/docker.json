@@ -1,0 +1,11 @@
+[
+  {
+    "host": "demo",
+    "family": "Alpine",
+    "connection": {
+      "connector": "docker",
+      "identifier": "alpine:3.20",
+      "docker_cmd": "podman"
+    }
+  }
+]
