@@ -4,15 +4,17 @@
 """Aggregate one-way provisioning wave composing every ``reemote.provision`` wave.
 
 Load this file as a local wave through ``reemote local`` from the
-``reemote-examples`` directory; it is a wave module, not a standalone script::
+``reemote-development`` repository root; it is a wave module, not a standalone
+script::
 
     uv run reemote local inventory/ubuntu.json proxmox/provision_guests.py provision_guests
     uv run reemote local inventory/ubuntu.json proxmox/provision_guests.py provision_guests -D module=uv
     uv run reemote local inventory/ubuntu.json proxmox/provision_guests.py provision_guests --dry
 
-It composes the selected ``reemote.provision.<module>`` waves in the dependency
-order they require and delegates their execution and ``--dry`` preview to the
-CLI's ``run_waves`` driver. Provisioning is strictly one-way: there is no
+It composes the selected ``reemote.provision.<module>`` waves from this
+repository's ``src/reemote/provision`` sources in the dependency order they
+require and delegates their execution and ``--dry`` preview to the CLI's
+``run_waves`` driver. Provisioning is strictly one-way: there is no
 ``present`` variable on this wave, and a resolved ``present=False`` for a child
 wave selects removal, so it is rejected rather than applied.
 
@@ -192,16 +194,17 @@ class ProvisionAllVars(BaseModel):
 
 @cache
 def _provision_package():
-    """Import ``reemote.provision`` with its source checkout on ``sys.path``.
+    """Import ``reemote.provision`` from this repository's wave sources.
 
-    ``reemote`` resolves through the editable install, whose checkout root
-    also carries the top-level ``scripts`` package that ``reemote.provision``
-    re-exports; adding that root makes ``import reemote.provision`` work from
-    outside the checkout directory.
+    ``reemote`` resolves through the editable install to the library
+    checkout; prepending this repository's ``src/reemote`` directory to the
+    package search path makes ``reemote.provision`` -- and every wave
+    subpackage, including absolute ``reemote.provision.<wave>`` imports
+    between waves -- load from ``src/reemote/provision`` here.
     """
-    checkout_root = Path(reemote.__file__).resolve().parents[2]
-    if str(checkout_root) not in sys.path:
-        sys.path.insert(0, str(checkout_root))
+    repo_src = Path(__file__).resolve().parents[1] / "src" / "reemote"
+    if str(repo_src) not in reemote.__path__:
+        reemote.__path__.insert(0, str(repo_src))
     return importlib.import_module("reemote.provision")
 
 
