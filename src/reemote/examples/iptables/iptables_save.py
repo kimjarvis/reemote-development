@@ -56,10 +56,11 @@ Run it with the ``local`` action::
 from collections.abc import Generator
 from typing import Any
 
-from reemote import FileExists, files, iptables, op
 from reemote.hosts import Host
 from reemote.stages import Deploy, StageItem, fact
 from reemote.utilities import is_ubuntu_or_redhat
+
+from reemote import FileExists, files, iptables, op
 
 # The snapshot path and its parent directory per family: iptables.save
 # does not create a missing parent, and the static ``host.family`` picks

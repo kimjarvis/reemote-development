@@ -43,10 +43,11 @@ import json
 from collections.abc import Generator
 from typing import Any
 
-from reemote import SystemdUnitFiles
 from reemote.hosts import Host
 from reemote.stages import Deploy, StageItem, fact
 from reemote.utilities import is_ubuntu_or_redhat
+
+from reemote import SystemdUnitFiles
 
 # Units shown from each scoped map instead of dumping the whole table again.
 SELECTED_UNITS = (

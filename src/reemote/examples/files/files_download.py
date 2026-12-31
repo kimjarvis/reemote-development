@@ -70,10 +70,11 @@ Run it with the ``local`` action::
 from collections.abc import Generator
 from typing import Any
 
-from reemote import FileExists, files, op
 from reemote.hosts import Host
 from reemote.stages import Deploy, StageItem, fact
 from reemote.utilities import privilege_kwargs
+
+from reemote import FileExists, files, op
 
 # The two Docker CE artifacts, fetched by the *hosts*. The destinations are a
 # neutral demo directory -- not the RedHat-only /etc/yum.repos.d and

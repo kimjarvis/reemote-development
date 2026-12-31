@@ -56,10 +56,11 @@ Run it with the ``local`` action::
 from collections.abc import Generator
 from typing import Any
 
-from reemote import op, server, systemd
 from reemote.hosts import Host
 from reemote.stages import Deploy, StageItem
 from reemote.utilities import is_ubuntu_or_redhat
+
+from reemote import op, server, systemd
 
 # The config name; the file becomes /etc/sysusers.d/myapp.conf.
 FILENAME = "myapp"

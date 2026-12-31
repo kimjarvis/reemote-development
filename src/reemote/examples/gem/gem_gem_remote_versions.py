@@ -45,9 +45,10 @@ import json
 from collections.abc import Generator
 from typing import Any
 
-from reemote import GemRemoteVersions
 from reemote.hosts import Host
 from reemote.stages import Deploy, StageItem, fact
+
+from reemote import GemRemoteVersions
 
 # Families the wave targets: every family the demo fleet supports carries the
 # RubyGems client once provisioned.

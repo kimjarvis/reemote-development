@@ -54,8 +54,9 @@ from functools import cache
 from pathlib import Path
 from typing import Any
 
-import reemote
 from pydantic import BaseModel, ConfigDict, field_validator
+
+import reemote
 from reemote import Deploy, Host, StageItem, VarsSet, resolve_vars, scoped
 
 Inventory = list[dict[str, Any]]

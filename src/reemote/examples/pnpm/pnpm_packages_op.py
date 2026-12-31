@@ -49,9 +49,10 @@ Run it with the ``local`` action::
 from collections.abc import Generator
 from typing import Any
 
-from reemote import PnpmPackages, Shell, act, op, pnpm
 from reemote.hosts import Host
 from reemote.stages import Deploy, StageItem, fact
+
+from reemote import PnpmPackages, Shell, act, op, pnpm
 
 # Families the wave targets: every family the demo fleet supports carries the
 # pnpm client once provisioned, so no request is family-guarded.

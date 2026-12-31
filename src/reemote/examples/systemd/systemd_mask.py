@@ -69,10 +69,11 @@ Run it with the ``local`` action::
 from collections.abc import Generator
 from typing import Any
 
-from reemote import op, systemd
 from reemote.hosts import Host
 from reemote.stages import Deploy, StageItem
 from reemote.utilities import is_ubuntu_or_redhat
+
+from reemote import op, systemd
 
 # The unit to mask. A bare name gets ``.service`` appended.
 UNIT = "httpd"

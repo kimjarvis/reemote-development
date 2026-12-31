@@ -34,10 +34,11 @@ import json
 from collections.abc import Generator
 from typing import Any
 
-from reemote import apk
 from reemote.hosts import Host
 from reemote.stages import Deploy, StageItem, fact
 from reemote.utilities import is_alpine
+
+from reemote import apk
 
 # The package whose detail to inspect: version, description, size, license and
 # its populated dependency and provides sets.

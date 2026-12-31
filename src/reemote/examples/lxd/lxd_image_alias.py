@@ -59,10 +59,11 @@ import json
 from collections.abc import Generator
 from typing import Any
 
-from reemote import lxd, op
 from reemote.hosts import Host
 from reemote.stages import Deploy, StageItem, fact
 from reemote.utilities import is_ubuntu_or_redhat
+
+from reemote import lxd, op
 
 # The image the deploy caches, and the local alias the barrier selects it by:
 # the ubuntu: remote serves the container images, and lxd.image copies the

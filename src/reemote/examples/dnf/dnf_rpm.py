@@ -101,6 +101,10 @@ Run it with the ``local`` action::
 from collections.abc import AsyncGenerator, Generator
 from typing import Any
 
+from reemote.hosts import Host
+from reemote.stages import Deploy, StageItem, fact
+from reemote.utilities import is_redhat
+
 from reemote import (
     Command,
     LinuxDistribution,
@@ -110,9 +114,6 @@ from reemote import (
     dnf,
     op,
 )
-from reemote.hosts import Host
-from reemote.stages import Deploy, StageItem, fact
-from reemote.utilities import is_redhat
 
 # The ``.rpm`` to install, as a ``(path on the target host, URL to stage it
 # from, rpm VERSION-RELEASE hint)`` triple per Enterprise Linux major. A ``.rpm``

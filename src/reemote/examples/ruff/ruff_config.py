@@ -38,9 +38,10 @@ Run it with the ``local`` action::
 from collections.abc import Generator
 from typing import Any
 
-from reemote import FileExists, op, ruff
 from reemote.hosts import Host
 from reemote.stages import Deploy, StageItem, fact
+
+from reemote import FileExists, op, ruff
 
 CONFIG_PATH = "/tmp/reemote-ruff-example.toml"
 CONFIG = (

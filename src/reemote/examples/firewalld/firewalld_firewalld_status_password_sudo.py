@@ -56,10 +56,11 @@ import json
 from collections.abc import Generator
 from typing import Any
 
-from reemote import FirewalldStatus
 from reemote.hosts import Host
 from reemote.stages import Deploy, StageItem, fact
 from reemote.utilities import is_redhat
+
+from reemote import FirewalldStatus
 
 
 def factory() -> Deploy:

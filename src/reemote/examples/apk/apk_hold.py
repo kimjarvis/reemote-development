@@ -79,10 +79,11 @@ Run it with the ``local`` action::
 from collections.abc import Generator
 from typing import Any
 
-from reemote import ApkHeldPackages, ApkInstalledPackages, apk, op
 from reemote.hosts import Host
 from reemote.stages import Deploy, StageItem, fact
 from reemote.utilities import is_alpine
+
+from reemote import ApkHeldPackages, ApkInstalledPackages, apk, op
 
 # Core packages to freeze at whatever version is installed now -- pinned with
 # no explicit ``version``, so the operation reads each name's installed version

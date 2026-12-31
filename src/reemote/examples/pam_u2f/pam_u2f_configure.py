@@ -31,10 +31,11 @@ Run it with the ``local`` action::
 from collections.abc import Generator
 from typing import Any
 
-from reemote import File, FileContents, files, op, pam_u2f
 from reemote.hosts import Host
 from reemote.stages import Deploy, StageItem, fact
 from reemote.utilities import is_ubuntu_or_redhat
+
+from reemote import File, FileContents, files, op, pam_u2f
 
 DEFAULT_PATH = "/etc/security/pam_u2f.conf"
 DEMO_PATH = "/etc/security/reemote-example-pam_u2f.conf"

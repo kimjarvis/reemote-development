@@ -52,10 +52,11 @@ Run it with the ``local`` action::
 from collections.abc import Generator
 from typing import Any
 
-from reemote import UfwRules, op, ufw
 from reemote.hosts import Host
 from reemote.stages import Deploy, StageItem, fact
 from reemote.utilities import is_ubuntu_or_alpine, privilege_kwargs
+
+from reemote import UfwRules, op, ufw
 
 # The demo rule, spelled as ``ufw.rule`` kwargs so the add, the snapshot
 # comparison and the cleanup agree on one identity. ``port`` is a tuple

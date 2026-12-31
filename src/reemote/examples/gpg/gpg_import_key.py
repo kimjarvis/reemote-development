@@ -43,9 +43,10 @@ import io
 from collections.abc import Generator
 from typing import Any
 
-from reemote import GpgKeys, gpg, op
 from reemote.hosts import Host
 from reemote.stages import Deploy, StageItem, fact
+
+from reemote import GpgKeys, gpg, op
 
 # The key content: real armored bytes, the Docker CE release signing key for
 # CentOS/rpm. A fresh io.BytesIO over these bytes is built per deploy.

@@ -55,7 +55,6 @@ from pathlib import Path
 from typing import Any
 
 from pydantic import BaseModel, ConfigDict, ValidationInfo, field_validator
-
 from reemote.core import op
 from reemote.hosts import Host
 from reemote.modules import qm

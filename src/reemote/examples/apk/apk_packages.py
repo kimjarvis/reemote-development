@@ -88,10 +88,11 @@ Run it with the ``local`` action::
 from collections.abc import Generator
 from typing import Any
 
-from reemote import ApkInstalledPackages, apk, op
 from reemote.hosts import Host
 from reemote.stages import Deploy, StageItem, fact
 from reemote.utilities import is_alpine
+
+from reemote import ApkInstalledPackages, apk, op
 
 # The packages installed together in one request, as a tuple --
 # OperationRequest kwargs must stay hashable.

@@ -68,10 +68,11 @@ Run it with the ``local`` action::
 from collections.abc import Generator
 from typing import Any
 
-from reemote import FileExists, files, op
 from reemote.hosts import Host
 from reemote.stages import Deploy, StageItem, fact
 from reemote.utilities import privilege_kwargs
+
+from reemote import FileExists, files, op
 
 # The directory and file to manage: a demo htpasswd file under /etc, in a
 # directory the install creates for it. Point this at a real one (eg

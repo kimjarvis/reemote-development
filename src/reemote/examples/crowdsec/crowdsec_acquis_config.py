@@ -51,10 +51,11 @@ import io
 from collections.abc import Generator
 from typing import Any
 
-from reemote import CrowdSecAcquisConfigFile, crowdsec, files, op, systemd
 from reemote.hosts import Host
 from reemote.stages import Deploy, StageItem, fact
 from reemote.utilities import is_ubuntu_or_redhat
+
+from reemote import CrowdSecAcquisConfigFile, crowdsec, files, op, systemd
 
 DEMO_PATH = "/etc/crowdsec/reemote-demo-acquis.yaml"
 DEMO_MODE = "0640"

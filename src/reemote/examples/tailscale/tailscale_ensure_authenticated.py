@@ -33,10 +33,11 @@ import os
 from collections.abc import Generator
 from typing import Any
 
-from reemote import op, tailscale
 from reemote.hosts import Host
 from reemote.stages import Deploy, StageItem
 from reemote.utilities import is_ubuntu_or_redhat_or_alpine, privilege_kwargs
+
+from reemote import op, tailscale
 
 AUTH_KEY: str | None = os.environ.get("TAILSCALE_AUTH_KEY") or None
 HOSTNAME: str | None = os.environ.get("TAILSCALE_HOSTNAME") or None

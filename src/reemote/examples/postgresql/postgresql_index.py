@@ -57,10 +57,11 @@ Run it with the ``local`` action::
 from collections.abc import Generator
 from typing import Any
 
-from reemote import PostgresqlDatabases, op, postgresql
 from reemote.hosts import Host
 from reemote.stages import Deploy, StageItem, fact
 from reemote.utilities import is_ubuntu_or_redhat_or_alpine, privilege_kwargs
+
+from reemote import PostgresqlDatabases, op, postgresql
 
 # The database, table and index this wave creates and removes again.
 APP_DB = "appdb"

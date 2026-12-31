@@ -78,10 +78,11 @@ import re
 from collections.abc import Generator
 from typing import Any
 
-from reemote import FileExists, files, op
 from reemote.hosts import Host
 from reemote.stages import Deploy, StageItem, fact
 from reemote.utilities import privilege_kwargs
+
+from reemote import FileExists, files, op
 
 # The root-owned file to edit: a demo config under /etc, which the login user
 # cannot write directly -- only the elevated install half can. Point this at a

@@ -41,10 +41,11 @@ import json
 from collections.abc import Generator
 from typing import Any
 
-from reemote import PostgresqlReplication
 from reemote.hosts import Host
 from reemote.stages import Deploy, StageItem, fact
 from reemote.utilities import is_ubuntu_or_redhat_or_alpine
+
+from reemote import PostgresqlReplication
 
 
 def factory() -> Deploy:

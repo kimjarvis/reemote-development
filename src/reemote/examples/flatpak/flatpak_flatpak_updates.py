@@ -30,10 +30,11 @@ import json
 from collections.abc import Generator
 from typing import Any
 
-from reemote import FlatpakUpdates
 from reemote.hosts import Host
 from reemote.stages import Deploy, StageItem, fact
 from reemote.utilities import is_ubuntu_or_redhat
+
+from reemote import FlatpakUpdates
 
 
 def factory() -> Deploy:

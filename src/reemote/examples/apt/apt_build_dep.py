@@ -60,10 +60,11 @@ Run it with the ``local`` action::
 from collections.abc import Generator
 from typing import Any
 
-from reemote import apt, op
 from reemote.hosts import Host
 from reemote.stages import Deploy, StageItem
 from reemote.utilities import is_ubuntu
+
+from reemote import apt, op
 
 # The prerequisite for ``apt.build_dep``: the Ubuntu archive's source index as
 # a deb822 file, declaring the ``deb-src`` type only (the ``deb`` half already

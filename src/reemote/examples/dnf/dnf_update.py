@@ -46,10 +46,11 @@ Run it with the ``local`` action::
 from collections.abc import Generator
 from typing import Any
 
-from reemote import dnf, op
 from reemote.hosts import Host
 from reemote.stages import Deploy, StageItem
 from reemote.utilities import is_redhat
+
+from reemote import dnf, op
 
 
 def factory() -> Deploy:

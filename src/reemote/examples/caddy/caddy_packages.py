@@ -29,6 +29,10 @@ Run it with the ``local`` action::
 from collections.abc import Generator
 from typing import Any
 
+from reemote.hosts import Host
+from reemote.stages import Deploy, StageItem, fact
+from reemote.utilities import is_ubuntu_or_redhat
+
 from reemote import (
     CaddyConfig,
     CaddyServiceEnabled,
@@ -38,9 +42,6 @@ from reemote import (
     files,
     op,
 )
-from reemote.hosts import Host
-from reemote.stages import Deploy, StageItem, fact
-from reemote.utilities import is_ubuntu_or_redhat
 
 DEFAULT_PATH = "/etc/caddy/Caddyfile"
 

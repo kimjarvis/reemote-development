@@ -1,0 +1,71 @@
+# Copyright (c) 2026 Kim Jarvis.
+# SPDX-License-Identifier: EPL-2.0
+
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    working-directory: reemote-development
+
+jobs:
+  gates:
+    name: Lint, tests and docs
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout reemote
+        uses: actions/checkout@v5
+        with:
+          repository: kimjarvis/reemote
+          path: reemote
+
+      - name: Checkout reemote-cli
+        uses: actions/checkout@v5
+        with:
+          repository: kimjarvis/reemote-cli
+          path: reemote-cli
+
+      - name: Checkout reemote-testing
+        uses: actions/checkout@v5
+        with:
+          repository: kimjarvis/reemote-testing
+          path: reemote-testing
+
+      - name: Checkout reemote-development
+        uses: actions/checkout@v5
+        with:
+          path: reemote-development
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v7
+        with:
+          enable-cache: true
+
+      - name: Install the project (dev group)
+        run: uv sync --group dev
+
+      - name: Ruff
+        run: uv run ruff check .
+
+      - name: Pytest
+        run: |
+          status=0
+          uv run pytest -q || status=$?
+          if [ "$status" -ne 0 ] && [ "$status" -ne 5 ]; then
+            exit "$status"
+          fi
+
+      - name: Strict zensical build
+        run: uv run zensical build --strict

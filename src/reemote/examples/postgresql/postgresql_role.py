@@ -58,10 +58,11 @@ Run it with the ``local`` action::
 from collections.abc import Generator
 from typing import Any
 
-from reemote import PostgresqlRoles, op, postgresql
 from reemote.hosts import Host
 from reemote.stages import Deploy, StageItem, fact
 from reemote.utilities import is_ubuntu_or_redhat_or_alpine, privilege_kwargs
+
+from reemote import PostgresqlRoles, op, postgresql
 
 # The role this wave creates, reconciles and drops again.
 APP_ROLE = "app_user"

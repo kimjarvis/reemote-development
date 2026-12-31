@@ -46,10 +46,11 @@ Run it with the ``local`` action::
 from collections.abc import Generator
 from typing import Any
 
-from reemote import netplan, op
 from reemote.hosts import Host
 from reemote.stages import Deploy, StageItem
 from reemote.utilities import is_ubuntu
+
+from reemote import netplan, op
 
 PATH = "/etc/netplan/99-reemote-absent-demo.yaml"
 CONTENT = "network:\n  version: 2\n"

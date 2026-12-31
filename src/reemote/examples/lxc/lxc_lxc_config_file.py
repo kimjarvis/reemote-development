@@ -27,10 +27,11 @@ import json
 from collections.abc import Generator
 from typing import Any
 
-from reemote import LxcConfigFile, LxcConfigPath
 from reemote.hosts import Host
 from reemote.stages import Deploy, StageItem, fact
 from reemote.utilities import is_ubuntu_or_redhat
+
+from reemote import LxcConfigFile, LxcConfigPath
 
 CONTAINER_NAME = "web-01"
 

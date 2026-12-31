@@ -56,9 +56,10 @@ import secrets
 from collections.abc import Generator
 from typing import Any
 
-from reemote import files, op
 from reemote.hosts import Host
 from reemote.stages import Deploy, StageItem
+
+from reemote import files, op
 
 # The IO-like source, created once on the control machine: the same object
 # is passed to every put in every phase, so the prepare and apply request

@@ -74,10 +74,11 @@ import json
 from collections.abc import Generator
 from typing import Any
 
-from reemote import SystemdNeedDaemonReload, op, systemd
 from reemote.hosts import Host
 from reemote.stages import Deploy, StageItem, fact
 from reemote.utilities import is_ubuntu_or_redhat
+
+from reemote import SystemdNeedDaemonReload, op, systemd
 
 # The unit whose per-user and machine-scoped reload-pending state is read, and
 # whose gated system-manager reload is a no-op: systemd ships it as a static

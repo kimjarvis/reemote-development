@@ -84,7 +84,6 @@ Run it with the ``local`` action::
 from collections.abc import AsyncGenerator, Generator
 from typing import Any
 
-from reemote import Command, OpContext, RcServiceCommand, op, openrc, server, systemd
 from reemote.hosts import Host
 from reemote.stages import Deploy, StageItem, fact
 from reemote.utilities import (
@@ -92,6 +91,8 @@ from reemote.utilities import (
     is_ubuntu_or_redhat,
     is_ubuntu_or_redhat_or_alpine,
 )
+
+from reemote import Command, OpContext, RcServiceCommand, op, openrc, server, systemd
 
 # The signal to send. TERM is the operation's own default and the graceful one:
 # both masters shut their workers down on it.

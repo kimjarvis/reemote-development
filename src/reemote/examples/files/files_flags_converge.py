@@ -58,10 +58,11 @@ import secrets
 from collections.abc import Generator
 from typing import Any
 
-from reemote import files, op
 from reemote.hosts import Host
 from reemote.stages import Deploy, StageItem
 from reemote.utilities import privilege_kwargs
+
+from reemote import files, op
 
 # The marker file the desired state is converged onto. Its /tmp location keeps
 # the create unprivileged whatever account the inventory logs in as; only the

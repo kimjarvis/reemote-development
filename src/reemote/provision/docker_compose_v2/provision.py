@@ -29,19 +29,19 @@ from collections.abc import Generator
 from typing import Any
 
 from pydantic import BaseModel, ConfigDict
-
 from reemote.actions import Result, Shell
 from reemote.core import op
 from reemote.hosts import CommandError, Host
 from reemote.modules import apk, apt, dnf, files, openrc, systemd
+from reemote.rolevars import VarsSet
+from reemote.stages import Deploy, StageItem, act
+
 from reemote.provision.podman.provision import (
     DNF_REPO_BASEURL,
     DNF_REPO_DESCRIPTION,
     DNF_REPO_GPGKEY,
     DNF_REPO_ID,
 )
-from reemote.rolevars import VarsSet
-from reemote.stages import Deploy, StageItem, act
 
 #: Families the wave covers; any other family is left alone entirely.
 SUPPORTED_FAMILIES = ("Ubuntu", "RedHat", "Alpine")

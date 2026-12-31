@@ -19,7 +19,6 @@ from collections.abc import Generator
 from typing import Any
 
 from pydantic import BaseModel, ConfigDict
-
 from reemote.hosts import Host
 from reemote.rolevars import VarsSet
 from reemote.stages import Deploy, StageItem

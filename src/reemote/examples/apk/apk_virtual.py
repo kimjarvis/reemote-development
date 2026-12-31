@@ -71,10 +71,11 @@ Run it with the ``local`` action::
 from collections.abc import Generator
 from typing import Any
 
-from reemote import ApkExplicitPackages, apk, op
 from reemote.hosts import Host
 from reemote.stages import Deploy, StageItem, fact
 from reemote.utilities import is_alpine
+
+from reemote import ApkExplicitPackages, apk, op
 
 # The virtual group's tag -- the name apk records in ``/etc/apk/world``. A
 # leading dot is the Alpine convention for a temporary group (here the build

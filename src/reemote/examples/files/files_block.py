@@ -88,9 +88,10 @@ import secrets
 from collections.abc import Callable, Generator
 from typing import Any
 
-from reemote import files, op
 from reemote.hosts import Host
 from reemote.stages import Deploy, StageItem
+
+from reemote import files, op
 
 # The baseline's default marker constants (facts/files.py), kept verbatim so blocks
 # already managed by the baseline's files.block are recognized and updated in place.

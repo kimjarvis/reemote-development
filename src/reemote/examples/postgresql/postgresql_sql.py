@@ -52,10 +52,11 @@ Run it with the ``local`` action::
 from collections.abc import Generator
 from typing import Any
 
-from reemote import PostgresqlTables, op, postgresql
 from reemote.hosts import Host
 from reemote.stages import Deploy, StageItem, fact
 from reemote.utilities import is_ubuntu_or_redhat_or_alpine, privilege_kwargs
+
+from reemote import PostgresqlTables, op, postgresql
 
 # A naturally idempotent statement: the second execution is a server-side
 # no-op even though the stateless operation always reports a change.

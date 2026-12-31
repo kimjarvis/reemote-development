@@ -51,10 +51,11 @@ import secrets
 from collections.abc import Generator
 from typing import Any
 
-from reemote import files, iptables, op
 from reemote.hosts import Host
 from reemote.stages import Deploy, StageItem
 from reemote.utilities import is_ubuntu_or_redhat
+
+from reemote import files, iptables, op
 
 # The snapshot in iptables-restore format, created once on the control
 # machine: the same BytesIO object is passed to the put in every step

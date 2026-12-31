@@ -34,6 +34,10 @@ Run it with the ``local`` action::
 from collections.abc import Generator
 from typing import Any
 
+from reemote.hosts import Host
+from reemote.stages import Deploy, StageItem, fact
+from reemote.utilities import is_ubuntu
+
 from reemote import (
     AptKeys,
     AptPackages,
@@ -47,7 +51,6 @@ from reemote import (
     files,
     op,
 )
-from reemote.hosts import Host
 from reemote.provision.caddy.provision import (
     CADDY_KEY,
     CADDY_KEY_DEST,
@@ -56,8 +59,6 @@ from reemote.provision.caddy.provision import (
     CADDY_REPO_FILENAME,
     CADDY_REPO_SRC,
 )
-from reemote.stages import Deploy, StageItem, fact
-from reemote.utilities import is_ubuntu
 
 DEFAULT_PATH = "/etc/caddy/Caddyfile"
 CADDYFILE = ':8083 {\n\trespond "Caddy is running"\n}\n'

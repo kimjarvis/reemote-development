@@ -67,9 +67,10 @@ Run it with the ``local`` action::
 from collections.abc import Generator
 from typing import Any
 
-from reemote import cargo, files, op
 from reemote.hosts import Host
 from reemote.stages import Deploy, StageItem
+
+from reemote import cargo, files, op
 
 # The throwaway project the deploy stages under /tmp, so the path-clean
 # dimension is exercised without touching a real project or mutating outside the

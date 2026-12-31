@@ -125,10 +125,11 @@ import tarfile
 from collections.abc import Generator
 from typing import Any
 
-from reemote import FileExists, files, op
 from reemote.hosts import Host
 from reemote.stages import Deploy, StageItem, fact
 from reemote.utilities import privilege_kwargs
+
+from reemote import FileExists, files, op
 
 # The php-xdebug source tarball: the role's build-from-source first step. The
 # URL, workspace and creates path are plain hashable strs, identical in every

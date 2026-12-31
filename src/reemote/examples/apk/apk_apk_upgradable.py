@@ -26,10 +26,11 @@ import json
 from collections.abc import Generator
 from typing import Any
 
-from reemote import ApkUpgradable
 from reemote.hosts import Host
 from reemote.stages import Deploy, StageItem, fact
 from reemote.utilities import is_alpine
+
+from reemote import ApkUpgradable
 
 # The default simulation flags (the common upgrade plan).
 AVAILABLE = False

@@ -67,10 +67,11 @@ Run it with the ``local`` action::
 from collections.abc import Generator
 from typing import Any
 
-from reemote import FileExists, Groups, Users, files, op, server
 from reemote.hosts import Host
 from reemote.stages import Deploy, StageItem, fact
 from reemote.utilities import privilege_kwargs
+
+from reemote import FileExists, Groups, Users, files, op, server
 
 # The web-root directory to ensure: root-owned path and ownership, so the
 # requests are elevated. The ``www`` owner is provisioned by the deploy's

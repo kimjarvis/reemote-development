@@ -103,10 +103,11 @@ Run it with the ``local`` action::
 from collections.abc import Generator
 from typing import Any
 
-from reemote import FileExists, Groups, Users, files, op, server
 from reemote.hosts import Host
 from reemote.stages import Deploy, StageItem, fact
 from reemote.utilities import privilege_kwargs
+
+from reemote import FileExists, Groups, Users, files, op, server
 
 # The owned variant: installed www:www by the install chain's chown step.
 # The mode is login-readable (0644); a restrictive 0640 would stay idempotent

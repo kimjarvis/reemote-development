@@ -51,10 +51,11 @@ Run it with the ``local`` action::
 from collections.abc import Generator
 from typing import Any
 
-from reemote import netplan, op
 from reemote.hosts import Host
 from reemote.stages import Deploy, StageItem
 from reemote.utilities import is_ubuntu
+
+from reemote import netplan, op
 
 # A drop-in declaring only ``network: version: 2`` touches no interface, address
 # or route -- which is what makes staging it safe on a shared host.

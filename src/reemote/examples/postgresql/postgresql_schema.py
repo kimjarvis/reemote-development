@@ -54,10 +54,11 @@ Run it with the ``local`` action::
 from collections.abc import Generator
 from typing import Any
 
-from reemote import PostgresqlDatabases, PostgresqlRoles, op, postgresql
 from reemote.hosts import Host
 from reemote.stages import Deploy, StageItem, fact
 from reemote.utilities import is_ubuntu_or_redhat_or_alpine, privilege_kwargs
+
+from reemote import PostgresqlDatabases, PostgresqlRoles, op, postgresql
 
 # The schema, the database holding it and the owner role: the demo names
 # this wave creates and removes again.

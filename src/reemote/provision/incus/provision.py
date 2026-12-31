@@ -28,7 +28,6 @@ from collections.abc import Generator
 from typing import Any
 
 from pydantic import BaseModel, ConfigDict
-
 from reemote.actions import Result, Shell, WaitForConnection
 from reemote.core import op
 from reemote.hosts import CommandError, Host, HostConnectionError

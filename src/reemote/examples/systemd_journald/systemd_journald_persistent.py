@@ -53,6 +53,10 @@ Run it with the ``local`` action::
 from collections.abc import Generator
 from typing import Any
 
+from reemote.hosts import Host
+from reemote.stages import Deploy, StageItem, fact
+from reemote.utilities import is_ubuntu_or_redhat
+
 from reemote import (
     Directory,
     File,
@@ -63,9 +67,6 @@ from reemote import (
     systemd,
     systemd_journald,
 )
-from reemote.hosts import Host
-from reemote.stages import Deploy, StageItem, fact
-from reemote.utilities import is_ubuntu_or_redhat
 
 PERSISTENT_DIR = "/var/log/journal"
 DROPIN_DIR = "/etc/systemd/journald.conf.d"

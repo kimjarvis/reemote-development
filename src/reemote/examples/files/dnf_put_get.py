@@ -76,10 +76,11 @@ import secrets
 from collections.abc import Generator
 from typing import Any
 
-from reemote import DnfPackages, dnf, files, op
 from reemote.hosts import Host
 from reemote.stages import Deploy, StageItem, fact
 from reemote.utilities import is_redhat
+
+from reemote import DnfPackages, dnf, files, op
 
 # The put source, created once on the control machine: a stream, never a local
 # path. The same object is passed to put in every phase, so the prepare and

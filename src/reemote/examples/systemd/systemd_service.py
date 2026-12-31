@@ -96,6 +96,10 @@ import json
 from collections.abc import Generator
 from typing import Any
 
+from reemote.hosts import Host
+from reemote.stages import Deploy, StageItem, fact
+from reemote.utilities import is_ubuntu_or_redhat
+
 from reemote import (
     SystemdServiceEnabled,
     SystemdServiceState,
@@ -103,9 +107,6 @@ from reemote import (
     op,
     systemd,
 )
-from reemote.hosts import Host
-from reemote.stages import Deploy, StageItem, fact
-from reemote.utilities import is_ubuntu_or_redhat
 
 # The unit whose per-user, machine-scoped and global reads / no-op requests are
 # exercised: systemd ships it on both supported families as a static oneshot

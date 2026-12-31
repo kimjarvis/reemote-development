@@ -32,10 +32,11 @@ import json
 from collections.abc import Generator
 from typing import Any
 
-from reemote import SystemdDependencies
 from reemote.hosts import Host
 from reemote.stages import Deploy, StageItem, fact
 from reemote.utilities import is_ubuntu_or_redhat
+
+from reemote import SystemdDependencies
 
 # The unit whose dependency edges to read. A bare name gets ``.service``.
 UNIT = "httpd"

@@ -96,10 +96,11 @@ Run it with the ``local`` action::
 from collections.abc import Generator
 from typing import Any
 
-from reemote import FileExists, GemPackages, files, gem, op
 from reemote.hosts import Host
 from reemote.stages import Deploy, StageItem, fact
 from reemote.utilities import privilege_kwargs
+
+from reemote import FileExists, GemPackages, files, gem, op
 
 # Families the wave targets: every family the demo fleet supports carries the
 # RubyGems client once provisioned, so no request is family-guarded.

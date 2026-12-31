@@ -28,7 +28,6 @@ from collections.abc import Generator
 from typing import Any
 
 from pydantic import BaseModel, ConfigDict
-
 from reemote.core import op
 from reemote.handlers import changed_hosts
 from reemote.hosts import Host

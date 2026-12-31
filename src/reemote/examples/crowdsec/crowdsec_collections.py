@@ -44,10 +44,11 @@ Run it with the ``local`` action::
 from collections.abc import Generator
 from typing import Any
 
-from reemote import CrowdSecCollections, crowdsec, op
 from reemote.hosts import Host
 from reemote.stages import Deploy, StageItem, fact
 from reemote.utilities import is_ubuntu_or_redhat
+
+from reemote import CrowdSecCollections, crowdsec, op
 
 # Bare-string exact-set request (str, not tuple): reconcile to one collection.
 BARE_COLLECTION = "crowdsecurity/sshd"

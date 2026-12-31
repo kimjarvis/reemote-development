@@ -34,10 +34,11 @@ Run it with the ``local`` action::
 from collections.abc import Generator
 from typing import Any
 
-from reemote import DnfPackages, PamU2fInstalled, dnf, op, pam_u2f
 from reemote.hosts import Host
 from reemote.stages import Deploy, StageItem, fact
 from reemote.utilities import is_redhat
+
+from reemote import DnfPackages, PamU2fInstalled, dnf, op, pam_u2f
 
 # Packages removed on a host where pam_u2f.so was absent before the run.
 REDHAT_PACKAGES = ("pam-u2f", "pamu2fcfg")

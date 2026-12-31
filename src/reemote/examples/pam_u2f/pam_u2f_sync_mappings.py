@@ -37,10 +37,11 @@ Run it with the ``local`` action::
 from collections.abc import Generator
 from typing import Any
 
-from reemote import File, FileContents, files, op, pam_u2f
 from reemote.hosts import Host
 from reemote.stages import Deploy, StageItem, fact
 from reemote.utilities import is_ubuntu_or_redhat
+
+from reemote import File, FileContents, files, op, pam_u2f
 
 DEFAULT_AUTHFILE = "/etc/u2f_mappings"
 DEMO_AUTHFILE = "/etc/reemote-example-u2f_mappings"

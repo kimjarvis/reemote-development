@@ -41,10 +41,11 @@ import json
 from collections.abc import Generator
 from typing import Any
 
-from reemote import SystemdStatus
 from reemote.hosts import Host
 from reemote.stages import Deploy, StageItem, fact
 from reemote.utilities import is_ubuntu_or_redhat
+
+from reemote import SystemdStatus
 
 # Filters used to exercise the ``services`` option: a single unit name, a
 # tuple of names for the user-mode read, and one unit for the named-user scopes.

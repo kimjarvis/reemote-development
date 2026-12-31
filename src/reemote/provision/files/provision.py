@@ -26,7 +26,6 @@ from collections.abc import Generator
 from typing import Any
 
 from pydantic import BaseModel, ConfigDict
-
 from reemote.core import op
 from reemote.hosts import Host
 from reemote.modules import apk, apt

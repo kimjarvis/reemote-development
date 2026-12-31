@@ -38,10 +38,11 @@ Run it with the ``local`` action::
 from collections.abc import Generator
 from typing import Any
 
-from reemote import apk, op
 from reemote.hosts import Host
 from reemote.stages import Deploy, StageItem
 from reemote.utilities import is_alpine
+
+from reemote import apk, op
 
 
 def factory() -> Deploy:

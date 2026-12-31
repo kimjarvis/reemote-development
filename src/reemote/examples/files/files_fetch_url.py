@@ -77,9 +77,10 @@ import secrets
 from collections.abc import Generator
 from typing import Any
 
-from reemote import files, op
 from reemote.hosts import Host
 from reemote.stages import Deploy, StageItem
+
+from reemote import files, op
 
 # The two Composer URLs the role uses: the signature (a small text file whose
 # content IS the sha384 hexdigest of the installer) and the installer itself

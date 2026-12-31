@@ -59,9 +59,10 @@ import io
 from collections.abc import Generator
 from typing import Any
 
-from reemote import files, op
 from reemote.hosts import Host
 from reemote.stages import Deploy, StageItem
+
+from reemote import files, op
 
 # The remote source: present and readable by the login user on every host.
 REMOTE_SRC = "/etc/hostname"

@@ -64,9 +64,10 @@ import secrets
 from collections.abc import Generator
 from typing import Any
 
-from reemote import files, op
 from reemote.hosts import Host
 from reemote.stages import Deploy, StageItem
+
+from reemote import files, op
 
 # The remote file to edit: a run-unique /tmp path, writable by whatever
 # account the inventory logs in as, so the unprivileged scp transfer can
