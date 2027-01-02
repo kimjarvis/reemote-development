@@ -12,18 +12,18 @@ setup:
   - op: apt.packages
     sudo: true
     timeout: 300
-    kwargs: {packages: [hello], present: false}
+    kwargs: {packages: [factory], present: false}
 kwargs:
-  packages: [hello]
+  packages: [factory]
   present: true
 expect:
   changed: true
   shell:
-    - cmd: "dpkg -s hello >/dev/null"
+    - cmd: "dpkg -s factory >/dev/null"
       exit_status: 0
 idempotence: true
 teardown:
   - op: apt.packages
     sudo: true
     timeout: 300
-    kwargs: {packages: [hello], present: false}
+    kwargs: {packages: [factory], present: false}

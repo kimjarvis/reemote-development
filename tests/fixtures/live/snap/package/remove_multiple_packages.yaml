@@ -11,7 +11,7 @@ setup:
   timeout: 300
   kwargs:
     packages:
-    - hello-world
+    - factory-world
 - op: snap.package
   sudo: true
   timeout: 300
@@ -21,7 +21,7 @@ setup:
     classic: true
 kwargs:
   packages:
-  - hello-world
+  - factory-world
   - micro
   - core
   - bare
@@ -30,7 +30,7 @@ expect:
   changed: true
   reason: 3 package(s) to remove
   shell:
-  - cmd: test -z "$(snap list 2>/dev/null | awk 'NR>1 {print $1}' | grep -x hello-world)"
+  - cmd: test -z "$(snap list 2>/dev/null | awk 'NR>1 {print $1}' | grep -x factory-world)"
     sudo: false
     exit_status: 0
   - cmd: test -z "$(snap list 2>/dev/null | awk 'NR>1 {print $1}' | grep -x micro)"
@@ -40,7 +40,7 @@ expect:
     sudo: false
     exit_status: 0
 teardown:
-- shell: snap remove hello-world >/dev/null 2>&1 || true
+- shell: snap remove factory-world >/dev/null 2>&1 || true
   sudo: true
   timeout: 300
 - shell: snap remove micro >/dev/null 2>&1 || true
@@ -55,6 +55,6 @@ teardown:
 - shell: snap remove bare >/dev/null 2>&1 || true
   sudo: true
   timeout: 300
-notes: 'Covers the multi-element packages tuple on the present=False removal direction: setup installs hello-world (pulling
+notes: 'Covers the multi-element packages tuple on the present=False removal direction: setup installs factory-world (pulling
   core) and classic micro (pulling core20); the request names two installed snaps, the pulled core base and absent bare, so
   three are removed and bare is skipped.'

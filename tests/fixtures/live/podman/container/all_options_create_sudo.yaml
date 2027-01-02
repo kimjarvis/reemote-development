@@ -8,9 +8,9 @@ timeout: 120
 requires_egress: true
 seeded_from: tests/fixtures/modules/podman/container/all_options_create.yaml
 setup:
-- shell: mkdir -p -- '${RUN_DIR}/podman-${CASE_SLUG}/ctx' && printf '%s\n' 'hello'
-    > '${RUN_DIR}/podman-${CASE_SLUG}/ctx/hello.txt' && printf '%s\n' 'FROM scratch'
-    'COPY hello.txt /hello.txt' > '${RUN_DIR}/podman-${CASE_SLUG}/ctx/Containerfile'
+- shell: mkdir -p -- '${RUN_DIR}/podman-${CASE_SLUG}/ctx' && printf '%s\n' 'factory'
+    > '${RUN_DIR}/podman-${CASE_SLUG}/ctx/factory.txt' && printf '%s\n' 'FROM scratch'
+    'COPY factory.txt /factory.txt' > '${RUN_DIR}/podman-${CASE_SLUG}/ctx/Containerfile'
     && printf '%s\n' 'FROM_FILE=present' > '${RUN_DIR}/podman-${CASE_SLUG}/ctx/envfile'
 - op: podman.image
   kwargs:
@@ -31,7 +31,7 @@ kwargs:
   volumes:
   - rmtpod-c-vol:/data
   env_vars:
-  - GREETING=hello world
+  - GREETING=factory world
   env_files:
   - ${RUN_DIR}/podman-${CASE_SLUG}/ctx/envfile
   labels:

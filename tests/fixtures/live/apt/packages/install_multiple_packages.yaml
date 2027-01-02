@@ -6,21 +6,21 @@ families: [Ubuntu]
 sudo: true
 requires_egress: true
 timeout: 300
-notes: Uses hello and tree, both absent from the verification host baseline.
+notes: Uses factory and tree, both absent from the verification host baseline.
 setup:
   - op: apt.packages
     sudo: true
     timeout: 300
     kwargs:
-      packages: [hello, tree]
+      packages: [factory, tree]
       present: false
 kwargs:
-  packages: [hello, tree]
+  packages: [factory, tree]
 expect:
   changed: true
   reason: "2 package(s) to install"
   shell:
-    - cmd: "dpkg -s hello >/dev/null"
+    - cmd: "dpkg -s factory >/dev/null"
       sudo: false
       exit_status: 0
     - cmd: "dpkg -s tree >/dev/null"
@@ -32,5 +32,5 @@ teardown:
     sudo: true
     timeout: 300
     kwargs:
-      packages: [hello, tree]
+      packages: [factory, tree]
       present: false

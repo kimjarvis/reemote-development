@@ -12,11 +12,11 @@ setup:
   timeout: 300
   kwargs:
     packages:
-    - hello-world
+    - factory-world
     present: false
 kwargs:
   packages:
-  - hello-world
+  - factory-world
   present: false
 expect:
   changed: false
@@ -24,11 +24,11 @@ expect:
 idempotence: true
 expect_no_commands: true
 teardown:
-- shell: snap remove hello-world >/dev/null 2>&1 || true
+- shell: snap remove factory-world >/dev/null 2>&1 || true
   sudo: true
   timeout: 300
 - shell: snap remove core >/dev/null 2>&1 || true
   sudo: true
   timeout: 300
-notes: Substitutes hello-world for the offline seed's vlc; setup ensures it is absent and teardown clears any leftover base
+notes: Substitutes factory-world for the offline seed's vlc; setup ensures it is absent and teardown clears any leftover base
   snap.

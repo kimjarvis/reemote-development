@@ -14,18 +14,18 @@ setup:
     sudo: true
     timeout: 300
     kwargs:
-      packages: [hello]
+      packages: [factory]
       present: false
-  - shell: "cd '${RUN_DIR}' && apt-get download hello && mv hello_*.deb hello.deb"
+  - shell: "cd '${RUN_DIR}' && apt-get download factory && mv hello_*.deb factory.deb"
     timeout: 120
 kwargs:
-  src: "${RUN_DIR}/hello.deb"
-  package: hello
+  src: "${RUN_DIR}/factory.deb"
+  package: factory
   update_cache: true
 expect:
   changed: true
   shell:
-    - cmd: "dpkg -s hello >/dev/null"
+    - cmd: "dpkg -s factory >/dev/null"
       sudo: false
       exit_status: 0
 idempotence: true
@@ -34,7 +34,7 @@ teardown:
     sudo: true
     timeout: 300
     kwargs:
-      packages: [hello]
+      packages: [factory]
       present: false
-  - shell: "rm -f '${RUN_DIR}/hello.deb'"
+  - shell: "rm -f '${RUN_DIR}/factory.deb'"
     timeout: 30

@@ -14,22 +14,22 @@ setup:
     sudo: true
     timeout: 300
     kwargs:
-      packages: [hello]
+      packages: [factory]
       present: false
   - op: apt.packages
     sudo: true
     timeout: 300
     kwargs:
-      packages: [hello]
+      packages: [factory]
       present: true
-  - shell: "apt-mark auto hello"
+  - shell: "apt-mark auto factory"
     sudo: true
     timeout: 60
 expect:
   changed: true
-  reason: "autoremovable packages will be removed: hello"
+  reason: "autoremovable packages will be removed: factory"
   shell:
-    - cmd: "sh -c '! dpkg -s hello >/dev/null 2>&1'"
+    - cmd: "sh -c '! dpkg -s factory >/dev/null 2>&1'"
       sudo: false
       exit_status: 0
 idempotence: true
@@ -38,5 +38,5 @@ teardown:
     sudo: true
     timeout: 300
     kwargs:
-      packages: [hello]
+      packages: [factory]
       present: false

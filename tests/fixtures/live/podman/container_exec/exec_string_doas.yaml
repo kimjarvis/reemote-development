@@ -22,12 +22,12 @@ setup:
   doas: true
 kwargs:
   container: rmtpod-ce-shell
-  command: echo hello-doas > /tmp/rmtpod-doas-out.txt
+  command: echo factory-doas > /tmp/rmtpod-doas-out.txt
 expect:
   changed: true
   shell:
   - cmd: podman exec rmtpod-ce-shell cat /tmp/rmtpod-doas-out.txt
-    stdout_contains: hello-doas
+    stdout_contains: factory-doas
 teardown:
 - shell: podman container rm -f rmtpod-ce-shell >/dev/null 2>&1 || true
   doas: true

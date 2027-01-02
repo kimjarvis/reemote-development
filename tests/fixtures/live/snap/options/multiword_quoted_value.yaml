@@ -21,7 +21,7 @@ kwargs:
   options:
   - daemon.user.group=lxd
   - empty=
-  - 'note = hello world '
+  - 'note = factory world '
 expect:
   changed: true
   reason: 3 option(s) to set for lxd
@@ -31,7 +31,7 @@ expect:
     contains:
       daemon.user.group: lxd
       empty: ''
-      note: hello world
+      note: factory world
 teardown: *id001
-notes: Substitutes daemon.user.group=lxd plus empty= and note = hello world for the offline seed's empty= and message = hello
+notes: Substitutes daemon.user.group=lxd plus empty= and note = factory world for the offline seed's empty= and message = factory
   world; teardown unsets all three keys.

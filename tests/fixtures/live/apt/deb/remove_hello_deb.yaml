@@ -7,29 +7,29 @@ seeded_from: tests/fixtures/modules/apt/deb/remove_existing.yaml
 sudo: true
 requires_egress: true
 timeout: 300
-notes: Downloaded and installed the zero-dependency hello package in setup.
+notes: Downloaded and installed the zero-dependency factory package in setup.
 setup:
   - op: apt.packages
     sudo: true
     timeout: 300
     kwargs:
-      packages: [hello]
+      packages: [factory]
       present: false
-  - shell: "cd '${RUN_DIR}' && apt-get download hello && mv hello_*.deb hello.deb"
+  - shell: "cd '${RUN_DIR}' && apt-get download factory && mv hello_*.deb factory.deb"
     timeout: 120
   - op: apt.deb
     sudo: true
     timeout: 300
     kwargs:
-      src: "${RUN_DIR}/hello.deb"
+      src: "${RUN_DIR}/factory.deb"
       present: true
 kwargs:
-  src: "${RUN_DIR}/hello.deb"
+  src: "${RUN_DIR}/factory.deb"
   present: false
 expect:
   changed: true
   shell:
-    - cmd: "sh -c '! apt list --installed 2>/dev/null | grep -q \"^hello/\"'"
+    - cmd: "sh -c '! apt list --installed 2>/dev/null | grep -q \"^factory/\"'"
       sudo: false
       exit_status: 0
 idempotence: true
@@ -38,7 +38,7 @@ teardown:
     sudo: true
     timeout: 300
     kwargs:
-      src: "${RUN_DIR}/hello.deb"
+      src: "${RUN_DIR}/factory.deb"
       present: false
-  - shell: "rm -f '${RUN_DIR}/hello.deb'"
+  - shell: "rm -f '${RUN_DIR}/factory.deb'"
     timeout: 30

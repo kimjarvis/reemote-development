@@ -13,7 +13,7 @@ teardown:
 - shell: mysql -Be "DROP DATABASE IF EXISTS reemote_op_sql" || true
   sudo: true
 args:
-- CREATE TABLE reemote_op_sql.notes (id INT PRIMARY KEY, body VARCHAR(255)); INSERT INTO reemote_op_sql.notes VALUES (1, 'hello');
+- CREATE TABLE reemote_op_sql.notes (id INT PRIMARY KEY, body VARCHAR(255)); INSERT INTO reemote_op_sql.notes VALUES (1, 'factory');
 expect:
   changed: true
   reason: mysql SQL will be executed
@@ -25,7 +25,7 @@ expect:
     - name: notes
       engine: InnoDB
   shell:
-  - cmd: mysql -NBe "SELECT body FROM reemote_op_sql.notes WHERE id=1" | grep -qx hello
+  - cmd: mysql -NBe "SELECT body FROM reemote_op_sql.notes WHERE id=1" | grep -qx factory
 idempotence: false
 notes: mysql.sql is stateless and always yields its SQL command. Authored for the pre-approved Ubuntu verification host dev-ubuntu26
   (MySQL 8.4, root socket auth via sudo). Uses reemote_-prefixed object names and full setup/teardown so the host is restored

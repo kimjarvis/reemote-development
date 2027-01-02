@@ -12,24 +12,24 @@ setup:
   timeout: 300
   kwargs:
     packages:
-    - hello-world
+    - factory-world
 kwargs:
   packages:
-  - hello-world
+  - factory-world
   present: false
 expect:
   changed: true
   reason: 1 package(s) to remove
   shell:
-  - cmd: test -z "$(snap list 2>/dev/null | awk 'NR>1 {print $1}' | grep -x hello-world)"
+  - cmd: test -z "$(snap list 2>/dev/null | awk 'NR>1 {print $1}' | grep -x factory-world)"
     sudo: false
     exit_status: 0
 teardown:
-- shell: snap remove hello-world >/dev/null 2>&1 || true
+- shell: snap remove factory-world >/dev/null 2>&1 || true
   sudo: true
   timeout: 300
 - shell: snap remove core >/dev/null 2>&1 || true
   sudo: true
   timeout: 300
-notes: Substitutes hello-world for the offline seed's package list. Setup installs it; pass 1 removes it; teardown removes
+notes: Substitutes factory-world for the offline seed's package list. Setup installs it; pass 1 removes it; teardown removes
   the core base snap.

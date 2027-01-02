@@ -8,22 +8,22 @@ seeded_from: tests/fixtures/modules/apt/packages/remove_packages.yaml
 sudo: true
 requires_egress: true
 timeout: 300
-notes: Substituted zero-dependency hello for the seed package names.
+notes: Substituted zero-dependency factory for the seed package names.
 setup:
   - op: apt.packages
     sudo: true
     timeout: 300
     kwargs:
-      packages: [hello]
+      packages: [factory]
       present: true
 kwargs:
-  packages: [hello]
+  packages: [factory]
   present: false
 expect:
   changed: true
   reason: "1 package(s) to remove"
   shell:
-    - cmd: "sh -c '! apt list --installed 2>/dev/null | grep -q \"^hello/\"'"
+    - cmd: "sh -c '! apt list --installed 2>/dev/null | grep -q \"^factory/\"'"
       sudo: false
       exit_status: 0
 idempotence: true
@@ -32,5 +32,5 @@ teardown:
     sudo: true
     timeout: 300
     kwargs:
-      packages: [hello]
+      packages: [factory]
       present: false

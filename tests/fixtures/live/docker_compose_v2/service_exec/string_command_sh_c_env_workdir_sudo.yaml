@@ -18,7 +18,7 @@ kwargs:
   workdir: /data
   env_vars:
   - - RMT_VAL
-    - hello space
+    - factory space
 idempotence: false
 notes: Operation is stateless and always yields commands with changed=True by design; pass-2 convergence
   does not apply.
@@ -30,7 +30,7 @@ expect:
     stdout_contains: /data
   - cmd: cat ${RUN_DIR}/exec_str/data/val.txt
     exit_status: 0
-    stdout_contains: hello space
+    stdout_contains: factory space
 teardown:
 - shell: docker compose --project-directory ${RUN_DIR}/exec_str down --remove-orphans -v
   sudo: true

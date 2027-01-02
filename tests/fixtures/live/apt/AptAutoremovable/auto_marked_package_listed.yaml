@@ -14,22 +14,22 @@ setup:
     sudo: true
     timeout: 300
     kwargs:
-      packages: [hello]
+      packages: [factory]
       present: false
   - op: apt.packages
     sudo: true
     timeout: 300
     kwargs:
-      packages: [hello]
+      packages: [factory]
       present: true
-  - shell: "apt-mark auto hello"
+  - shell: "apt-mark auto factory"
     sudo: true
     timeout: 60
 expect:
   contains:
-    - name: hello
+    - name: factory
   shell:
-    - cmd: "apt-get --just-print autoremove 2>/dev/null | grep -q '^Remv hello '"
+    - cmd: "apt-get --just-print autoremove 2>/dev/null | grep -q '^Remv factory '"
       sudo: false
       exit_status: 0
 teardown:
@@ -37,5 +37,5 @@ teardown:
     sudo: true
     timeout: 300
     kwargs:
-      packages: [hello]
+      packages: [factory]
       present: false

@@ -7,8 +7,8 @@ expect:
   shell:
     - cmd: "cat '${RUN_DIR}/greeting.txt'"
       exit_status: 0
-      stdout_contains: "hello from live fixture"
+      stdout_contains: "factory from live fixture"
 kwargs:
-  src: "io:hello from live fixture"
+  src: "io:factory from live fixture"
   dest: "${RUN_DIR}/greeting.txt"
 idempotence: true

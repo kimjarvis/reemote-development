@@ -10,7 +10,7 @@ setup:
 - shell: mysql -Be "CREATE DATABASE reemote_op_load"
   sudo: true
 - shell: printf "CREATE TABLE reemote_op_load.load_notes (id INT PRIMARY KEY, body VARCHAR(255)); INSERT INTO reemote_op_load.load_notes
-    VALUES (1, 'hello');" > "${RUN_DIR}/reemote_op_load.sql"
+    VALUES (1, 'factory');" > "${RUN_DIR}/reemote_op_load.sql"
   sudo: true
 teardown:
 - shell: mysql -Be "DROP DATABASE IF EXISTS reemote_op_load" || true
@@ -31,7 +31,7 @@ expect:
     - name: load_notes
       engine: InnoDB
   shell:
-  - cmd: mysql -NBe "SELECT body FROM reemote_op_load.load_notes WHERE id=1" | grep -qx hello
+  - cmd: mysql -NBe "SELECT body FROM reemote_op_load.load_notes WHERE id=1" | grep -qx factory
 idempotence: false
 notes: mysql.load is stateless and always executes the SQL file; the reason embeds the expanded run-dir path so it is not
   asserted literally. Authored for the pre-approved Ubuntu verification host dev-ubuntu26 (MySQL 8.4, root socket auth via

@@ -6,7 +6,7 @@ families:
 seeded_from: tests/fixtures/modules/files/FindFilesInfo/bare_command.yaml
 setup:
 - shell: mkdir -p -- '${RUN_DIR}/ffinfo-one'
-- shell: printf 'hello\n' > '${RUN_DIR}/ffinfo-one/a.txt' && chmod 644 '${RUN_DIR}/ffinfo-one/a.txt'
+- shell: printf 'factory\n' > '${RUN_DIR}/ffinfo-one/a.txt' && chmod 644 '${RUN_DIR}/ffinfo-one/a.txt'
 arg: ${RUN_DIR}/ffinfo-one
 expect:
   contains:

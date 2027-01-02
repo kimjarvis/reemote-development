@@ -6,22 +6,22 @@ families: [Ubuntu]
 sudo: true
 requires_egress: true
 timeout: 300
-notes: Installs hello and tree in setup before removing the tuple.
+notes: Installs factory and tree in setup before removing the tuple.
 setup:
   - op: apt.packages
     sudo: true
     timeout: 300
     kwargs:
-      packages: [hello, tree]
+      packages: [factory, tree]
       present: true
 kwargs:
-  packages: [hello, tree]
+  packages: [factory, tree]
   present: false
 expect:
   changed: true
   reason: "2 package(s) to remove"
   shell:
-    - cmd: "sh -c '! dpkg -s hello >/dev/null 2>&1'"
+    - cmd: "sh -c '! dpkg -s factory >/dev/null 2>&1'"
       sudo: false
       exit_status: 0
     - cmd: "sh -c '! dpkg -s tree >/dev/null 2>&1'"
@@ -33,5 +33,5 @@ teardown:
     sudo: true
     timeout: 300
     kwargs:
-      packages: [hello, tree]
+      packages: [factory, tree]
       present: false

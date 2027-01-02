@@ -6,7 +6,7 @@ families:
 seeded_from: tests/fixtures/modules/files/FindFilesInfo/bare_command.yaml
 setup:
 - shell: mkdir -p -- '${RUN_DIR}/ffinfo-maxd'
-- shell: mkdir -p '${RUN_DIR}/ffinfo-maxd/sub' && printf 'hello\n' > '${RUN_DIR}/ffinfo-maxd/top.txt' && chmod 640 '${RUN_DIR}/ffinfo-maxd/top.txt' && printf 'deeper\n' > '${RUN_DIR}/ffinfo-maxd/sub/deep.txt' && chmod 600 '${RUN_DIR}/ffinfo-maxd/sub/deep.txt'
+- shell: mkdir -p '${RUN_DIR}/ffinfo-maxd/sub' && printf 'factory\n' > '${RUN_DIR}/ffinfo-maxd/top.txt' && chmod 640 '${RUN_DIR}/ffinfo-maxd/top.txt' && printf 'deeper\n' > '${RUN_DIR}/ffinfo-maxd/sub/deep.txt' && chmod 600 '${RUN_DIR}/ffinfo-maxd/sub/deep.txt'
 arg:
   path: ${RUN_DIR}/ffinfo-maxd
   maxdepth: 1

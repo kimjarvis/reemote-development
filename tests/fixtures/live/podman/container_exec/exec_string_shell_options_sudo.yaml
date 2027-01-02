@@ -28,12 +28,12 @@ kwargs:
   workdir: /tmp
   env:
   - - GREETING
-    - hello-shell
+    - factory-shell
 expect:
   changed: true
   shell:
   - cmd: podman exec rmtpod-ce-shell cat /tmp/rmtpod-shell-out.txt
-    stdout_contains: hello-shell
+    stdout_contains: factory-shell
 teardown:
 - shell: podman container rm -f rmtpod-ce-shell >/dev/null 2>&1 || true
   sudo: true

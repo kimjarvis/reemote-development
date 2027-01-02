@@ -16,16 +16,16 @@ setup:
     sudo: true
     timeout: 300
     kwargs:
-      packages: [hello]
+      packages: [factory]
       present: true
 kwargs:
   src: "${RUN_DIR}/gone.deb"
-  package: hello
+  package: factory
   present: false
 expect:
   changed: true
   shell:
-    - cmd: "sh -c '! dpkg -s hello >/dev/null 2>&1'"
+    - cmd: "sh -c '! dpkg -s factory >/dev/null 2>&1'"
       sudo: false
       exit_status: 0
 idempotence: true
@@ -34,5 +34,5 @@ teardown:
     sudo: true
     timeout: 300
     kwargs:
-      packages: [hello]
+      packages: [factory]
       present: false

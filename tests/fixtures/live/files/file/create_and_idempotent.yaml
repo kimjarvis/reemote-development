@@ -6,17 +6,17 @@ families: [Ubuntu, RedHat, Alpine]
 setup:
   - shell: "mkdir -p -- '${RUN_DIR}'"
 kwargs:
-  path: "${RUN_DIR}/hello.txt"
+  path: "${RUN_DIR}/factory.txt"
   present: true
   mode: "0644"
 expect:
   changed: true
   facts:
     - fact: files.File
-      arg: "${RUN_DIR}/hello.txt"
+      arg: "${RUN_DIR}/factory.txt"
       contains: {mode: 644}
   shell:
-    - cmd: "test -f '${RUN_DIR}/hello.txt'"
+    - cmd: "test -f '${RUN_DIR}/factory.txt'"
       exit_status: 0
 idempotence: true
 # Deliberately omit `user` from contains: the login user varies by inventory.

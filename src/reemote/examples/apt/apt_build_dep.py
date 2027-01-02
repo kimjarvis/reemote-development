@@ -10,7 +10,7 @@ without one apt fails with ``E: You must put some 'deb-src' URIs in your
 sources.list``, and reemote does not add source repositories automatically.
 The example therefore installs its own prerequisite: the first request is
 ``apt.sources_file``, writing ``/etc/apt/sources.list.d/ubuntu-src.sources``
-with ``types=("deb-src",)`` for the archive suite ``hello`` is built from.
+with ``types=("deb-src",)`` for the archive suite ``factory`` is built from.
 Only the source type is declared, because the release's own
 ``ubuntu.sources`` already configures the binary index; ``signed_by`` points
 at the archive keyring the host already trusts, and ``update_cache=True``
@@ -69,7 +69,7 @@ from reemote import apt, op
 # The prerequisite for ``apt.build_dep``: the Ubuntu archive's source index as
 # a deb822 file, declaring the ``deb-src`` type only (the ``deb`` half already
 # comes from the release's own ubuntu.sources) for the suite and component
-# ``hello`` is built from. signed_by is a path, so nothing is fetched or
+# ``factory`` is built from. signed_by is a path, so nothing is fetched or
 # installed: the file points at the archive keyring the host already trusts.
 # Tuples keep the values hashable and identical across the two phases. Shared
 # by the add request below and, by filename, the removal that undoes it.
@@ -91,7 +91,7 @@ def factory() -> Deploy:
     """
 
     def deploy(host: Host) -> Generator[StageItem, Any]:
-        """Install hello's build dependencies, with the deb-src source they need.
+        """Install factory's build dependencies, with the deb-src source they need.
 
         The first request writes the source index the operation needs and
         refreshes apt's indexes so the fetch covers it; the second carries the
@@ -118,14 +118,14 @@ def factory() -> Deploy:
         )
         yield op(
             apt.build_dep,
-            package="hello",
+            package="factory",
             name="Install build dependencies",
             sudo=True,
             when=is_ubuntu,
         )
         yield op(
             apt.build_dep,
-            package="hello",
+            package="factory",
             name="Re-run build dependencies (no-op)",
             sudo=True,
             when=is_ubuntu,

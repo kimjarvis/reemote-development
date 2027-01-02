@@ -7,17 +7,17 @@ families:
 seeded_from: tests/fixtures/modules/files/unarchive/chown_and_mode_recursive_after_extract.yaml
 setup:
 - shell: mkdir -p -- '${RUN_DIR}/unarch-basic'
-- shell: mkdir -p '${RUN_DIR}/unarch-basic/stage/sub' && printf 'alpha\n' > '${RUN_DIR}/unarch-basic/stage/hello.txt' && printf 'beta\n' > '${RUN_DIR}/unarch-basic/stage/sub/nested.txt' && tar -czf '${RUN_DIR}/unarch-basic/pkg.tar.gz' -C '${RUN_DIR}/unarch-basic/stage' .
+- shell: mkdir -p '${RUN_DIR}/unarch-basic/stage/sub' && printf 'alpha\n' > '${RUN_DIR}/unarch-basic/stage/factory.txt' && printf 'beta\n' > '${RUN_DIR}/unarch-basic/stage/sub/nested.txt' && tar -czf '${RUN_DIR}/unarch-basic/pkg.tar.gz' -C '${RUN_DIR}/unarch-basic/stage' .
 kwargs:
   src: ${RUN_DIR}/unarch-basic/pkg.tar.gz
   dest: ${RUN_DIR}/unarch-basic/out
-  creates: ${RUN_DIR}/unarch-basic/out/hello.txt
+  creates: ${RUN_DIR}/unarch-basic/out/factory.txt
 expect:
   changed: true
   facts:
   - fact: files.FileContents
     arg:
-    - ${RUN_DIR}/unarch-basic/out/hello.txt
+    - ${RUN_DIR}/unarch-basic/out/factory.txt
     equals: 'alpha
 
       '

@@ -10,16 +10,16 @@ setup:
     sudo: true
     timeout: 300
     kwargs:
-      packages: [hello]
+      packages: [factory]
       present: false
 kwargs:
-  packages: [hello]
+  packages: [factory]
   present: false
 expect:
   changed: false
   reason: "no packages to remove"
   shell:
-    - cmd: "sh -c '! apt list --installed 2>/dev/null | grep -q \"^hello/\"'"
+    - cmd: "sh -c '! apt list --installed 2>/dev/null | grep -q \"^factory/\"'"
       sudo: false
       exit_status: 0
 expect_no_commands: true

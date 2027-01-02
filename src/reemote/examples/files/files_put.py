@@ -64,7 +64,7 @@ from reemote import files, op
 # The IO-like source, created once on the control machine: the same object
 # is passed to every put in every phase, so the prepare and apply request
 # sequences compare equal (OperationRequest compares it by identity).
-LOCAL_SRC = io.BytesIO(b"hello from the reemote files.put example\n")
+LOCAL_SRC = io.BytesIO(b"factory from the reemote files.put example\n")
 
 # The remote destination: a run-unique /tmp path, writable by whatever account
 # the inventory logs in as, so the unprivileged scp transfer can create it
